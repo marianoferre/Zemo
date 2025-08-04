@@ -1,0 +1,20 @@
+# Habilitar peticiones POST
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Permitir peticiones POST a archivos PHP
+    RewriteCond %{REQUEST_METHOD} POST
+    RewriteRule ^(.*)$ $1 [L]
+</IfModule>
+
+# Configurar tipos MIME para JSON
+<IfModule mod_mime.c>
+    AddType application/json .json
+</IfModule>
+
+# Configurar headers para CORS si es necesario
+<IfModule mod_headers.c>
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type"
+</IfModule> 

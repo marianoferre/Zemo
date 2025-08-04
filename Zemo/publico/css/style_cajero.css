@@ -1,0 +1,1074 @@
+/* ==========================================================================
+   Variables CSS Globales y Reset Básico
+   ========================================================================== */
+   :root {
+    --color-principal: #00bcd4;
+    --ancho-menu-lateral: 250px;
+    --alto-encabezado: 60px; 
+    --fondo-tarjeta: #ffffff; 
+    --color-texto: #333;     
+    --color-borde: #e0e0e0;  
+    --color-alerta: #ff4444; 
+
+    /* Variables específicas de cajero.php (mapa de mesas) */
+    --color-estado-mesa-libre: rgb(4, 117, 13);
+    --color-estado-mesa-ocupada: #ff4444; 
+
+    /* Variables específicas de gestion_pagos.php (pedidos) */
+    --color-pedido-pendiente-borde: #ffe082; /* Borde tarjeta */
+    --color-pedido-pendiente-fondo: #ffe082; /* Fondo  estado */
+    --color-pedido-pendiente-texto: #bfa600; /* Texto  estado */
+
+    --color-pedido-pagado-borde: #81c784;
+    --color-pedido-pagado-fondo: #a5d6a7;
+    --color-pedido-pagado-texto: #1b5e20;
+
+    --color-pedido-cancelado-borde: #e57373;
+    --color-pedido-cancelado-fondo: #ef9a9a;
+    --color-pedido-cancelado-texto: #b71c1c;
+
+    --color-pedido-espera-borde: #64b5f6; 
+    --color-pedido-espera-fondo: #bbdefb; 
+    --color-pedido-espera-texto: #1565c0; 
+
+    /* Variables para botones (comunes o generalizadas) */
+    --color-btn-principal: #00bcd4; 
+    --color-btn-principal-hover: #0097a7;
+    --color-btn-disabled-fondo: #bdbdbd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    display: flex;
+    background-color: #f5f5f5; 
+    min-height: 100vh;
+    color: var(--color-texto); 
+}
+
+/* ==========================================================================
+   Barra Lateral Común y Panel de Meseros
+   ========================================================================== */
+.menu-lateral {
+    width: var(--ancho-menu-lateral);
+    height: 100vh;
+    background-color: white;
+    padding: 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.menu-lateral .logo {
+    padding: 20px 0;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.menu-lateral .navegacion {
+    margin-top: 30px;
+}
+
+.menu-lateral .elemento-nav {
+    padding: 15px;
+    margin: 5px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #666;
+    text-decoration: none;
+    position: relative;
+}
+
+.menu-lateral .elemento-nav:hover {
+    background-color: #f5f5f5;
+    color: var(--color-principal);
+    transform: translateX(5px);
+}
+
+.menu-lateral .elemento-nav.activo {
+    background-color: var(--color-principal);
+    color: white;
+    transform: translateX(5px);
+}
+
+.badge-notificacion {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--color-alerta);
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    pointer-events: none;
+}
+/* Estilos para el panel de llamar meseros */
+.panel-llamar-meseros {
+    position: fixed;
+    top: 0;
+    left: var(--ancho-menu-lateral);
+    width: 300px;
+    background: transparent;
+    z-index: 1001;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease, visibility 0.3s ease, opacity 0.3s ease;
+}
+
+.panel-llamar-meseros__contenido {
+    position: relative;
+    width: 100%;
+    background: white;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.18);
+    max-height: 100vh;
+    overflow-y: auto;
+}
+
+.panel-llamar-meseros.activo {
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.panel-llamar-meseros__header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.panel-llamar-meseros__titulo {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--color-principal);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.panel-llamar-meseros__cerrar {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    font-size: 1.2em;
+    padding: 5px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.panel-llamar-meseros__cerrar:hover {
+    color: #e53935;
+    background-color: rgba(229, 57, 53, 0.1);
+    transform: rotate(90deg);
+}
+
+.panel-llamar-meseros__lista {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.mesero-llamada {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: #f5f5f5;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.mesero-llamada:hover {
+    background: #eee;
+    transform: translateX(5px);
+}
+
+.mesero-llamada.activo {
+    background: #fff3e0;
+    border-left: 4px solid var(--color-alerta);
+}
+
+.mesero-llamada.llamado-activo {
+    background: #fff3e0;
+    border-left: 4px solid var(--color-alerta);
+    color: #222;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.mesero-llamada__estado {
+    color: var(--color-alerta);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.mesero-llamada.llamado-activo .mesero-llamada__estado {
+    opacity: 1;
+}
+
+.mesero-llamada__icono {
+    font-size: 1.1em;
+}
+
+.mesero-llamada.llamado-activo .mesero-llamada__icono {
+    color: var(--color-alerta);
+}
+
+.overlay-panel-meseros {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.664);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    pointer-events: none;
+}
+
+.overlay-panel-meseros.activo {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Asegurar que el menú lateral esté por encima del overlay pero por debajo del panel */
+.menu-lateral {
+    z-index: 1000;
+}
+
+.logout-container {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: none;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 20px 0;
+    position: static;
+}
+.logout-container::before {
+    content: "";
+    display: block;
+    width: 80%;
+    max-width: 220px;
+    height: 1px;
+    background: #638baa;
+    margin: 0 auto 16px auto;
+}
+.logout-btn {
+    background-color: #d12b0e;
+    color: white !important;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+    border-radius: 5px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+    width: 80%;
+    max-width: 220px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+.logout-btn:hover {
+    background-color: #e5533d;
+}
+/* ==========================================================================
+   Contenido Principal Layout Común
+   ========================================================================== */
+.contenido-principal {
+    margin-left: var(--ancho-menu-lateral);
+    padding: 30px;
+    width: calc(100% - var(--ancho-menu-lateral));
+    position: relative;
+    z-index: 1;
+    overflow-x: hidden;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Estilos Específicos de vistas/cajero.php (Mapa de Mesas)
+   ========================================================================== */
+.panel-control-filtros { 
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    padding: 18px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.filtros-mesas { /* Contenedor de los filtros dentro del panel en cajero.php */
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+.filtros-mesas label, .filtros-mesas input, .filtros-mesas select {
+    font-size: 0.95em;
+}
+.filtros-mesas input[type="text"], .filtros-mesas select {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.btn-filtro { /* Botones toggle de filtros en cajero.php */
+    padding: 7px 18px;
+    border-radius: 8px;
+    border: 2px solid var(--color-btn-principal);
+    background: var(--color-btn-principal);
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    margin-right: 8px;
+    transition: background 0.2s, border 0.2s, color 0.2s;
+}
+.btn-filtro.activo {
+    background: #bbb;
+    color: #333;
+    border-color: #bbb;
+}
+
+.mesas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+    gap: 20px; 
+    padding: 0px; 
+}
+
+.tarjeta-mesa, .mesa-individual {
+    background: var(--fondo-tarjeta);
+    border-radius: 12px;
+    padding: 20px 18px; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: relative;
+    cursor: pointer;
+    min-height: 130px; 
+    font-size: 1em; 
+    border: 2px solid transparent;
+}
+
+.tarjeta-mesa:hover, .mesa-individual:hover {
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.mesa-individual[data-estado-mesa="ocupada"] {
+    border-color: var(--color-estado-mesa-ocupada);
+}
+.mesa-individual[data-estado-mesa="libre"] {
+    border-color: var(--color-estado-mesa-libre);
+}
+
+.indicador-estado { /* Icono de silla en la tarjeta de mesa */
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -12px; 
+    right: -12px; 
+    color: white;
+    font-size: 18px;
+}
+.mesa-individual[data-estado-mesa="libre"] .indicador-estado {
+    background-color: var(--color-estado-mesa-libre);
+}
+.mesa-individual[data-estado-mesa="ocupada"] .indicador-estado {
+    background-color: var(--color-estado-mesa-ocupada);
+}
+
+.info-mesa {
+    padding-top: 4px;
+}
+
+.numero-mesa {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.detalles-mesa {
+    font-size: 0.9em; 
+    color: #555; 
+}
+
+.detalles-mesa p {
+    margin: 5px 0; 
+    display: flex;
+    align-items: center;
+    gap: 6px; 
+}
+
+.atencion-requerida {
+    color: var(--color-alerta);
+    font-weight: 500;
+    font-size: 0.92em;
+    margin-top: 8px; 
+}
+.llamada-activa-icono {
+    color: var(--color-alerta); /* Ya definido en cajero.php */
+    font-size: 1.2em;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+.estado-cuenta { /* "Abierta" / "Cerrada" en tarjeta de mesa */
+    font-weight: bold;
+    font-size: 0.98em;
+    color: #00796b; 
+    margin: 4px 0; 
+}
+.estado-pago { /* "Pago pendiente", etc. en tarjeta de mesa */
+    display: inline-block;
+    font-size: 0.97em;
+    font-weight: 600;
+    margin: 4px 0; 
+}
+.estado-pago .fas { /* Iconos en estado de pago */
+    margin-right: 5px;
+}
+
+
+/* ==========================================================================
+   Estilos Específicos de vistas/gestion_pagos.php (Gestión de Pedidos)
+   ========================================================================== */
+.filtros-gestion-pagos { /* Clase específica para los filtros de gestion_pagos.php */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 30px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.07);
+}
+.filtros-gestion-pagos input, .filtros-gestion-pagos select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+}
+.filtros-gestion-pagos label {
+    font-size: 0.98em;
+    color: #555;
+    margin-right: 5px;
+}
+
+.tarjetas-pedidos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    position: relative;
+}
+.tarjeta-pedido {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    background: var(--fondo-tarjeta);
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.07);
+    padding: 10px 15px;
+    gap: 20px;
+    width: 100%;
+    min-height: 40px;
+    margin-bottom: 10px;
+    z-index: 100;
+    border-left: 8px solid var(--color-principal);
+}
+
+.info-pedido {
+    display: grid;
+    grid-template-columns: 100px 120px 120px 150px 180px auto;
+    align-items: center;
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 40px;
+}
+
+.info-pedido span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95em;
+    color: var(--color-texto);
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.info-pedido span .fas {
+    margin-right: 6px;
+    color: #666;
+}
+
+.tarjeta-encabezado {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    background: var(--fondo-tarjeta);
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.07);
+    padding: 10px 15px;
+
+    width: 100%;
+    min-height: 40px;
+    margin-bottom: 10px;
+    z-index: 100;
+    border-left: 8px solid var(--color-principal);
+}
+
+.tarjeta-encabezado .info-pedido span {
+    font-weight: 600;
+    color: #333;
+}
+
+.tarjeta-encabezado .info-pedido span .fas {
+    color: var(--color-principal);
+}
+
+.contenedor-tarjetas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.estado-pedido-tag {
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 0.9em;
+    display: inline-block;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    letter-spacing: 0.5px;
+    border: 1px solid transparent;
+    text-align: center;
+    white-space: nowrap;
+    margin: 0 auto;
+}
+
+.estado-pedido-tag.pedido {
+    font-style: italic;
+    font-size: 0.85em;
+    color: #666;
+    font-weight: 600;
+    display: inline-block;
+    text-align: center;
+    width: 100%;
+}
+
+/* Estados de pago */
+.estado-pedido-tag.pendiente {
+    background: var(--color-pedido-pendiente-fondo);
+    color: var(--color-pedido-pendiente-texto);
+    border-color: var(--color-pedido-pendiente-borde);
+}
+.estado-pedido-tag.pagado {
+    background: var(--color-pedido-pagado-fondo);
+    color: var(--color-pedido-pagado-texto);
+    border-color: var(--color-pedido-pagado-borde);
+}
+.estado-pedido-tag.cancelado {
+    background: var(--color-pedido-cancelado-fondo);
+    color: var(--color-pedido-cancelado-texto);
+    border-color: var(--color-pedido-cancelado-borde);
+}
+.estado-pedido-tag.espera {
+    background: var(--color-pedido-espera-fondo);
+    color: var(--color-pedido-espera-texto);
+    border-color: var(--color-pedido-espera-borde);
+}
+
+.acciones-pedido { /* Contenedor de botones en .tarjeta-pedido, renombrado de .acciones */
+    display: flex;
+    gap: 10px; 
+}
+/* Botones para modales y acciones de tarjeta en gestion_pagos.php */
+.btn-accion-pedido { 
+    padding: 6px 14px;
+    border: none;
+    border-radius: 6px;
+    background: var(--color-btn-principal);
+    color: #fff;
+    font-size: 0.85em;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.btn-accion-pedido:hover {
+    background: var(--color-btn-principal-hover);
+}
+.btn-accion-pedido[disabled] {
+    background: var(--color-btn-disabled-fondo);
+    cursor: not-allowed;
+}
+.btn-accion-pedido .fas {
+    margin-right: 4px;
+}
+
+/* Estilo específico para el botón "Listo para entregar" */
+.btn-accion-pedido.btn-listo-servir {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: unset !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    gap: 0 !important;
+    justify-content: center;
+    background: #4caf50 !important;
+    display: flex;
+    align-items: center;
+}
+
+.btn-accion-pedido.btn-listo-servir:hover {
+    background: #2f6e32 !important;
+}
+
+.btn-accion-pedido.btn-listo-servir .fas {
+    margin-right: 0 !important;
+    font-size: 0.80em;
+}
+
+/* Botón invisible para mantener espacio */
+.btn-accion-pedido.btn-listo-servir.btn-invisible {
+    visibility: hidden;
+    background: #4caf50 !important;
+}
+
+/* Estilos para el modal de datos principales */
+.modal-datos-principales {
+    justify-content: center;
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.modal-titulo-pedido {
+    font-size: 1.13em;
+    color: #1976d2;
+    font-weight: bold;
+}
+
+/* Separador del recibo */
+.recibo-separador {
+    border: none;
+    border-top: 1px dashed #90caf9;
+    margin: 8px 0;
+}
+
+/* Estilos de Modales (Originales de gestion_pagos.php) */
+.modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200; 
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+.modal.activo {
+    opacity: 1;
+    pointer-events: auto;
+}
+.modal-contenido {
+    background: #fff;
+    border-radius: 14px;
+    min-width: 340px;
+    max-width: 95vw;
+    width: auto;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    position: relative;
+    animation: modalIn 0.25s;
+}
+
+@keyframes modalIn {
+    from { transform: translateY(40px) scale(0.98); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.modal-cerrar {
+    position: absolute;
+    top: 15px; 
+    right: 15px; 
+    font-size: 1.7em;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s; 
+    line-height: 1; 
+}
+.modal-cerrar:hover {
+    color: #e53935;
+    transform: rotate(90deg); 
+}
+.modal-titulo {
+    font-size: 1.3em;
+    font-weight: bold;
+    margin-bottom: 18px;
+    padding-bottom: 10px; 
+    border-bottom: 1px solid #eee; 
+    color: var(--color-principal);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.modal-titulo .fas {
+    margin-right: 5px;
+}
+
+.productos-tabla { /* Dentro de modal */
+    width: 100%;
+    margin-bottom: 18px;
+    border-collapse: collapse; 
+}
+.productos-tabla th, .productos-tabla td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid #eee; 
+}
+.productos-tabla th {
+    background: #f5f5f5;
+    color: #333;
+    font-weight: 600; 
+}
+.productos-tabla tr:last-child td {
+    border-bottom: none; 
+}
+
+.seccion-pago { /* Dentro de modal */
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+    border: 1px solid #e9ecef;
+}
+
+.seccion-pago div b { /* Para el título "Registrar Pago" */
+    color: var(--color-principal);
+    font-size: 1.1em;
+}
+
+.seccion-pago label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--color-texto);
+}
+
+.seccion-pago input[type="number"], .seccion-pago select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.seccion-pago input[type="number"]:focus, .seccion-pago select:focus {
+    outline: none;
+    border-color: var(--color-principal);
+    box-shadow: 0 0 0 2px rgba(0, 188, 212, 0.2);
+}
+
+.seccion-pago input[type="number"]:disabled {
+    background-color: #f5f5f5;
+    color: #999;
+    cursor: not-allowed;
+}
+
+.campo-pago {
+    margin-bottom: 15px;
+}
+
+.campo-pago:last-child {
+    margin-bottom: 0;
+}
+
+.vuelto-valor {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: #e8f5e8;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 14px;
+    min-width: 80px;
+    text-align: center;
+}
+
+.vuelto-valor.negativo {
+    background-color: #ffebee;
+    color: #c62828;
+    border-color: #ffcdd2;
+}
+
+.modal-acciones { /* Contenedor de botones en modal */
+    display: flex;
+    gap: 12px;
+    margin-top: 20px; 
+    padding-top: 15px; 
+    border-top: 1px solid #eee; 
+    flex-wrap: wrap;
+    justify-content: flex-end; 
+}
+
+/* Estilos del Recibo (Originales de gestion_pagos.php) */
+.recibo {
+    font-family: 'Courier New', Courier, monospace;
+    background: #f8f8f8;
+    border: 1px dashed #bbb;
+    padding: 18px 24px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 1.05em;
+}
+.recibo-titulo {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+.recibo-linea {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    padding: 2px 0;
+}
+.recibo-total {
+    font-weight: bold;
+    font-size: 1.1em;
+    border-top: 1px dashed #bbb;
+    margin-top: 8px;
+    padding-top: 6px;
+}
+/* Estilos para la asignación de meseros */
+.meseros-asignados {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 8px;
+    width: 100%;
+}
+
+.mesero-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    width: 100%;
+}
+
+.mesero-item i.fas.fa-user {
+    color: var(--color-principal);
+    font-size: 0.9em;
+}
+
+.mesero-item .nombre-mesero {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.btn-remover-mesero {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    opacity: 0;
+}
+
+.mesero-item:hover .btn-remover-mesero {
+    opacity: 1;
+}
+
+.btn-remover-mesero:hover {
+    color: var(--color-alerta);
+    background-color: rgba(255, 68, 68, 0.1);
+}
+
+.contenedor-asignacion {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    width: 100%;
+}
+
+.btn-asignar-mesero {
+    background: none;
+    border: none;
+    color: var(--color-principal);
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    font-size: 0.9em;
+    position: relative;
+    white-space: nowrap;
+}
+
+.btn-asignar-mesero i {
+    font-size: 0.9em;
+}
+
+.btn-asignar-mesero:hover {
+    background-color: rgba(0, 188, 212, 0.1);
+}
+
+.btn-asignar-mesero.deshabilitado {
+    display: none;
+}
+
+.menu-meseros {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 8px 0;
+    min-width: 180px;
+    z-index: 2000;
+    display: none;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    margin-top: 5px;
+}
+
+.menu-meseros.activo {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.menu-meseros::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 20px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid white;
+    filter: drop-shadow(0 -2px 2px rgba(0,0,0,0.1));
+}
+
+.menu-meseros ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.menu-meseros li {
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    z-index: 3000;
+}
+
+.menu-meseros li:hover {
+    background-color: #f5f5f5;
+    color: var(--color-principal);
+}
+
+.btn-cerrar-mesa {
+    padding: 4px 8px;
+    border: none;
+    border-radius: 4px;
+    background-color: #e0e0e0;
+    color: #666;
+    font-size: 0.85em;
+    cursor: not-allowed;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-cerrar-mesa:not([disabled]) {
+    background-color: var(--color-principal);
+    color: white;
+    cursor: pointer;
+}
+
+.btn-cerrar-mesa:not([disabled]):hover {
+    background-color: var(--color-btn-principal-hover);
+    transform: translateY(-1px);
+}
+
+.mesa-individual[data-estado-mesa="cerrada"] {
+    border-color: var(--color-estado-mesa-libre);
+}
+
+.mesa-individual[data-estado-mesa="cerrada"] .indicador-estado {
+    background-color: var(--color-estado-mesa-libre);
+}

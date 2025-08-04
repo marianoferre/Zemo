@@ -1,0 +1,727 @@
+/* =========================================================================
+   Variables CSS Globales y Reset Básico
+   ========================================================================== */
+:root {
+    --color-principal: #00bcd4; /* Un azul más moderno */
+    --ancho-menu-lateral: 250px;
+    --alto-encabezado: 60px;
+    --fondo-tarjeta: #ffffff;
+    --color-texto: #333;
+    --color-borde: #e0e0e0;
+    --color-alerta: #dc3545; /* Rojo para alertas */
+}
+
+* {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif; /* Usar Inter como se prefiere */
+    background-color: #f4f7f6; /* Un fondo suave para la aplicación */
+    color: var(--color-texto);
+    min-width: 250px; /* Añadido: Establece un ancho mínimo para el cuerpo, para acomodar la barra lateral fija */
+}
+
+.main {
+    width: 100%;
+    display: flex; /* Usar flexbox para el layout principal */
+    min-height: 100vh; /* Asegura que ocupe al menos toda la altura de la ventana */
+}
+
+.lateral {
+    width: var(--ancho-menu-lateral); /* Ancho fijo al 100% del viewport */
+    height: 100vh; /* Altura fija al 100% del viewport */
+    flex-shrink: 0;
+    overflow-y: auto; /* Permite el scroll interno si el contenido excede la altura */
+    background-color: #fff;
+    color: #fff;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    display: flex; /* Para organizar el contenido interno del sidebar */
+    flex-direction: column; /* Elementos apilados verticalmente */
+    position: sticky; /* Menú lateral fijo al hacer scroll */
+    top: 0;
+    left: 0;
+    z-index: 1000; /* Asegura que esté por encima de otros elementos */
+}
+.lateral h2 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: #3a3939;
+    border-bottom: 1px solid #638baa;
+    padding-bottom: 10px;
+    text-align: center; /* Centrar el título */
+}
+.lateral .logo {
+    padding: 20px 0;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+.lateral .logo h2 {
+    font-size: 1.2em; /* Valor original, más pequeño */
+    color: var(--color-principal);
+    border-bottom: 2px solid #eee;
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+    text-align: left; /* No centrado */
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+.lateral ul {
+    margin-top: 30px;
+    list-style: none;
+    padding: 0;
+    flex-grow: 1;
+}
+.lateral ul li a {
+    padding: 15px;
+    margin: 5px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #666;
+    text-decoration: none;
+    position: relative;
+}
+.lateral ul li a:hover {
+    background-color: #f5f5f5;
+    color: var(--color-principal);
+    transform: translateX(5px);
+}
+.lateral ul li a.activo {
+    background-color: var(--color-principal);
+    color: white;
+    transform: translateX(5px);
+}
+.logout-container {
+    margin-top: auto; /* Empuja el botón al final del menú lateral */
+    padding-top: 20px;
+    border-top: 1px solid #638baa;
+}
+
+.logout-container a {
+    background-color: #d12b0e; /* Un rojo más amigable para cerrar sesión */
+    color: white !important; /* Sobreescribe el color heredado */
+    font-weight: bold;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+    border-radius: 5px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.logout-container a:hover {
+    background-color: #e5533d;
+}
+
+.contenedor {
+    flex-grow: 1; /* Permite que el contenedor crezca y ocupe el espacio restante */
+    padding: 20px;
+    background-color: #fff; /* Fondo blanco para el contenido principal */
+    border-radius: 8px;
+    margin: 20px; /* Margen alrededor del contenedor para separarlo de los bordes de la pantalla */
+    box-shadow: 0 0 15px rgba(0,0,0,0.05); /* Sombra suave */
+    overflow-x: hidden; /* Evita el scroll horizontal si el contenido es demasiado ancho */
+}
+
+/* Estilos para el H1 de bienvenida */
+.contenedor h1 {
+    font-size: 2em;
+    color: var(--color-principal);
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--color-borde); /* Borde suave debajo del título */
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+/* Estilos generales para módulos o secciones de contenido */
+.modulo {
+    background-color: var(--fondo-tarjeta);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+/* Estilos para los títulos de sección dentro de los módulos */
+.modulo h2, .modulo h3 {
+    color: var(--color-texto);
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--color-borde);
+    padding-bottom: 10px;
+}
+
+.modulo h2{
+    text-align: center;
+}
+
+/* Estilos para los formularios de gestión */
+.form-gestion {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--color-borde);
+    margin-bottom: 20px;
+}
+
+.form-gestion label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-gestion input[type="text"],
+.form-gestion input[type="number"],
+.form-gestion input[type="password"],
+.form-gestion input[type="file"],
+.form-gestion textarea,
+.form-gestion select {
+    width: calc(100% - 20px); /* Ajustar el ancho para padding */
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid var(--color-borde);
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.form-gestion button.boton {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    margin-right: 10px;
+}
+
+.form-gestion button.boton:hover {
+    background-color: #0056b3;
+}
+
+/* Estilos para los botones de mostrar/ocultar formulario */
+.boton-mostrar-form {
+    background-color: #28a745; /* Verde para añadir */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-bottom: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.boton-mostrar-form:hover {
+    background-color: #218838;
+}
+
+/* Clases para ocultar formularios */
+.form-oculto {
+    display: none;
+}
+
+/* Estilos para alertas (éxito/error) */
+.alerta {
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.alerta-exito {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+.alerta-error {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+.alerta .cerrar-alerta {
+    background: none;
+    border: none;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    color: inherit; /* Hereda el color del texto de la alerta */
+}
+
+/* Estilos para el mensaje "vacío" */
+.vacio {
+    text-align: center;
+    padding: 20px;
+    color: #6c757d;
+    font-style: italic;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* Estilos para el contenedor de tarjetas (productos, mesas) */
+.contenedor-tarjetas {
+    display: flex;
+    flex-wrap: wrap; /* Permite que las tarjetas se envuelvan a la siguiente línea */
+    gap: 20px; /* Espacio entre las tarjetas */
+    justify-content: flex-start; /* Alinea las tarjetas al inicio */
+    padding: 10px;
+}
+
+/* Estilos de la tarjeta de producto (plato) */
+.tarjeta-plato {
+    flex: 1 1 calc(100% / 6 - (20px * 5 / 6)); /* Ajustado para 6 columnas */
+    max-width: calc(100% / 6 - (20px * 5 / 6)); /* Ajustado para 6 columnas */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    background-color: var(--fondo-tarjeta);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-plato:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.imagen-plato {
+    width: 100%;
+    height: 180px; /* Altura fija para las imágenes */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Asegura que la imagen no se desborde */
+    border-bottom: 1px solid #eee;
+}
+
+.imagen-plato img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* La imagen se ajustará completamente, sin recortes */
+    display: block;
+}
+
+.info-plato {
+    padding: 15px;
+    flex-grow: 1; /* Permite que la información ocupe el espacio */
+}
+
+.info-plato h3 {
+    font-size: 1.2em;
+    margin-bottom: 8px;
+    color: var(--color-principal);
+    border-bottom: none; /* Eliminar el borde inferior de los h3 aquí */
+    padding-bottom: 0;
+}
+
+.info-plato .descripcion-plato {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 10px;
+    min-height: 40px; /* Altura mínima para la descripción */
+    overflow: hidden; /* Oculta el texto extra si es muy largo */
+    text-overflow: ellipsis; /* Añade puntos suspensivos */
+    display: -webkit-box;
+}
+
+.info-plato .precio-plato {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #28a745; /* Verde para precios */
+    margin-bottom: 5px;
+}
+
+.info-plato .stock-plato {
+    font-size: 0.9em;
+    color: #888;
+}
+
+.acciones-plato {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end; /* Alinea los botones a la derecha */
+    gap: 10px;
+}
+
+/* Estilos de la tarjeta de mesa */
+.tarjeta-mesa {
+    flex: 1 1 calc(100% / 6 - (20px * 5 / 6)); /* Ajustado para 6 columnas */
+    max-width: calc(100% / 6 - (20px * 5 / 6)); /* Ajustado para 6 columnas */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    background-color: #f8f9fa;
+    color: #343a40;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-mesa:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.tarjeta-mesa .info-mesa h3 {
+    font-size: 1.5em;
+    margin-bottom: 5px;
+    color: var(--color-principal);
+    text-align: center;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.tarjeta-mesa .capacidad-mesa {
+    font-size: 1em;
+    color: #666;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.tarjeta-mesa .acciones-mesa {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: auto; /* Empuja los botones al final de la tarjeta */
+}
+
+
+/* Estilos para los botones de edición y eliminación */
+.boton-editar {
+    background-color: #ffc107; /* Amarillo para editar */
+    color: #333;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+
+.boton-editar:hover {
+    background-color: #e0a800;
+}
+
+.boton-eliminar {
+    background-color: #dc3545; /* Rojo para eliminar */
+    color: white;
+    padding: 10px 20px; /* Igual que .boton */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    margin-right: 10px;
+}
+
+.boton-eliminar:hover {
+    background-color: #c82333;
+}
+
+
+/* Estilos para tablas (usuarios, informes) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    background-color: var(--fondo-tarjeta);
+    border-radius: 8px;
+    overflow: hidden; /* Asegura que los bordes redondeados se apliquen al contenido de la tabla */
+}
+
+table th,
+table td {
+    border: 1px solid var(--color-borde);
+    padding: 12px 15px;
+    text-align: left;
+}
+
+table thead th {
+    background-color: var(--color-principal);
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+table tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+table .acciones-columna {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+table .acciones-columna .boton-editar,
+table .acciones-columna .boton-eliminar {
+    padding: 6px 10px;
+    font-size: 0.85em;
+}
+
+.metodo-pago-item-flex {
+    display: flex; /* Habilitamos flexbox */
+    align-items: center; /* Centra verticalmente los elementos */
+    margin-bottom: 10px; /* Espacio entre cada método de pago */
+    padding: 8px 0; /* Un poco de padding vertical */
+    border-bottom: 1px solid #eee; /* Una línea divisoria suave */
+}
+
+.metodo-pago-item-flex:last-child {
+    border-bottom: none; /* Elimina la línea divisoria del último elemento */
+}
+
+.metodo-pago-label {
+    margin-right: 25px; /* Espacio entre el texto del método y el botón */
+}
+
+.form-eliminar-metodo {
+    /* No necesitamos un 'display: inline-block' aquí, flexbox ya lo maneja */
+    margin-left: 0; /* Quitamos el margen izquierdo que tenías para que flexbox lo controle */
+}
+
+/* Opcional: Estilo para los checkboxes si quieres que se vean mejor */
+.metodo-pago-item-flex input[type="checkbox"] {
+    margin-right: 8px; /* Espacio entre el checkbox y el texto */
+    transform: scale(1.1); /* Ligeramente más grande */
+}
+
+/* Responsive Design - Media Queries */
+@media (max-width: 1200px) { /* Nuevo breakpoint para pantallas más grandes que 992px */
+    .tarjeta-plato, .tarjeta-mesa {
+        flex: 1 1 calc(100% / 4 - (20px * 3 / 4)); /* 4 columnas en pantallas más grandes */
+        max-width: calc(100% / 4 - (20px * 3 / 4));
+    }
+}
+
+@media (max-width: 992px) {
+    .contenedor-tarjetas {
+        gap: 15px;
+    }
+    .tarjeta-plato, .tarjeta-mesa {
+        flex: 1 1 calc(100% / 3 - (15px * 2 / 3)); /* 3 columnas en tablet */
+        max-width: calc(100% / 3 - (15px * 2 / 3));
+    }
+}
+
+@media (max-width: 768px) {
+    .main {
+        flex-direction: column; /* Apila el menú lateral y el contenido en pantallas pequeñas */
+    }
+
+    .lateral {
+        width: var(--ancho-menu-lateral); /* Mantiene el ancho fijo de 250px */
+        min-height: auto;
+        position: relative;
+        padding: 15px;
+    }
+
+    .lateral h2 {
+        text-align: left;
+        margin-bottom: 10px;
+    }
+
+    .lateral ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .lateral ul li {
+        margin-bottom: 0;
+    }
+
+    .lateral ul li a {
+        padding: 8px 12px;
+        font-size: 0.9em;
+        text-align: center;
+    }
+
+    .logout-container {
+        margin-top: 15px;
+        border-top: none;
+        padding-top: 0;
+        text-align: center;
+    }
+
+    .logout-container a {
+        display: inline-block; /* Para que no ocupe todo el ancho si hay varios botones */
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+
+    .contenedor {
+        margin: 15px;
+        padding: 15px;
+        margin-left: 0 !important; /* <-- En móvil, quitar el margen izquierdo */
+    }
+
+    .contenedor h1 {
+        font-size: 1.5em;
+        margin-bottom: 15px;
+    }
+
+    .tarjeta-plato, .tarjeta-mesa {
+        flex: 1 1 calc(50% - 10px); /* Dos columnas en móvil-tablet */
+        max-width: calc(50% - 10px);
+    }
+
+    .form-gestion input[type="text"],
+    .form-gestion input[type="number"],
+    .form-gestion input[type="password"],
+    .form-gestion input[type="file"],
+    .form-gestion textarea,
+    .form-gestion select {
+        width: 100%; /* Ajustar al 100% en móvil */
+    }
+
+    table th, table td {
+        padding: 8px 10px;
+        font-size: 0.85em;
+    }
+
+    table .acciones-columna {
+        flex-direction: column; /* Apila los botones de acción */
+        gap: 5px;
+    }
+}
+
+@media (max-width: 576px) {
+    .lateral ul {
+        flex-direction: column; /* Los elementos de navegación se apilan en pantallas muy pequeñas */
+        align-items: stretch; /* Se estiran para llenar el ancho */
+    }
+    .lateral ul li a {
+        justify-content: center; /* Centrar texto y icono */
+    }
+    .tarjeta-plato, .tarjeta-mesa {
+        flex: 1 1 100%; /* Una columna en móvil */
+        max-width: 100%;
+    }
+}
+
+.tabla-informe th.celda-pedido-productos,
+.tabla-informe td.celda-pedido-productos {
+    width: 35%;
+    min-width: 120px;
+    word-break: break-word;
+    text-align: left;
+}
+
+.tabla-informe th.celda-metodo-pago,
+.tabla-informe td.celda-metodo-pago {
+    width: 25%;
+    min-width: 120px;
+    word-break: break-word;
+    text-align: left;
+}
+
+/* Centrar el contenido de las columnas Mesa y Método de pago */
+.tabla-informe th.celda-numero-mesa,
+.tabla-informe td.celda-numero-mesa{
+    text-align: center;
+    width: 10%;
+    min-width: 120px;
+    word-break: break-word;
+}
+
+.bloque-fechas {
+    background: #f4f7f6;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    padding: 24px 28px 18px 28px;
+    margin-bottom: 30px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.form-fechas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 46px;
+    justify-content: center;
+}
+
+.grupo-fecha {
+    display: flex;
+    flex-direction: column;
+    min-width: 160px;
+}
+
+.grupo-fecha label {
+    font-weight: 600;
+    color: #1976d2;
+    margin-bottom: 6px;
+}
+
+.form-fechas input[type="date"] {
+    padding: 8px 10px;
+    border: 1px solid #bdbdbd;
+    border-radius: 5px;
+    font-size: 1em;
+    background: #fff;
+    color: #333;
+}
+
+.boton-fecha {
+    background: var(--color-principal, #00bcd4);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 22px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 18px;
+}
+
+.boton-fecha:hover {
+    background: #0097a7;
+}
+
+/* Mejorar hover en el calendario Bootstrap Datepicker */
+.datepicker .datepicker-switch:hover,
+.datepicker .prev:hover,
+.datepicker .next:hover {
+    background: #e0f2f7 !important;
+    color: #1976d2 !important;
+    border-radius: 6px;
+    cursor: pointer;
+}
